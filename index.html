@@ -110,6 +110,28 @@ body .app{display:flex;flex-direction:column;height:auto;overflow:visible;paddin
 @media(max-width:400px){.trailNav strong{display:none}}
 .trailNav .homeTrail:hover{background:#ffcf63}
 </style><style>
+</style><style>
+.midnight{display:none}
+.app.gala{--mint:#ffdc8a;background:linear-gradient(150deg,#151217,#08090e 65%,#251a10)}
+.gala .rail{background:#0c0a0e;border-color:#645134}
+.gala .rail button:first-child,.gala .rail button:hover{background:#352814;box-shadow:inset 0 0 0 1px #ac8140}
+.app.gala .grid>.section,.gala .nextEvent{background:linear-gradient(135deg,#231f21,#12131b)!important;border-color:#7e663f}
+.gala .ring b,.gala .forecast{background:#17141a}
+.gala .person,.gala .tasks .item,.gala .shortcut{border-color:#493d33}
+.gala .sky{align-items:flex-start;text-shadow:0 2px 6px black}
+.gala .sky strong{font-size:min(3.1vw,6vh);color:#fff5de}
+.gala .sky:after{left:2vw;right:auto;letter-spacing:.19em;font-size:min(1.2vw,2.5vh);font-weight:700}
+.gala .midnight{display:block;position:absolute;right:2vw;bottom:1.3vh;text-align:right;font-variant-numeric:tabular-nums;font-size:min(2.5vw,4.7vh);font-weight:bold;color:#ffdb88;white-space:pre}
+.midnight:before{content:attr(data-label);display:block;font-size:min(1vw,2vh);letter-spacing:.18em}
+.gala .forecast #dressGuide{font-size:min(1.05vw,2.2vh)!important;width:18vw}
+@media(max-aspect-ratio:6/5){
+.gala .sky{min-height:228px;background-size:155% 114px;background-position:74% 77px;background-repeat:no-repeat;background-color:#100e11}
+.gala .sky strong{font-size:5.3vw}.gala .sky span{font-size:14px}
+.gala .forecast{position:absolute;bottom:9px;left:10px;max-width:53%;padding:6px;flex-wrap:wrap}
+.gala .forecast #dressGuide{width:100%;font-size:11px!important}
+.gala .sky:after{bottom:auto;top:65px;font-size:10px;left:12px;letter-spacing:.08em}
+.gala .midnight{font-size:5vw;background:#100e11d9;padding:4px;border-radius:8px}
+.midnight:before{font-size:10px}}
 </style></head><body><div class="app"><div class="top"><div class="card"><div id="day" class="day"></div><div id="date" class="date"></div><button id="openJrCalendar" class="calendarbtn" style="margin-top:14px">📅 Open Monthly Calendar</button></div><div class="card weather"><div class="weather-now"><div class="wxicon">⛅</div><div><div id="wxtemp" class="wxtemp">--°</div><div id="wxsub" class="wxsub">Poplar Grove, IL</div></div></div><div class="weather-attire"><div class="attire-label">WHAT TO WEAR</div><div id="dressGuide" class="meta" style="font-size:15px;font-weight:700">🧥 Checking what to wear…</div></div></div><div class="topactions"><button id="openEditor" class="topbtn">Parent Edit</button><button id="refreshPage" class="topbtn refreshbtn">↻ Refresh</button></div></div><div class="grid"><section class="card section family"><h2>Family</h2><div id="familyTasks" class="list"></div><div class="subhead">UPCOMING FAMILY CALENDAR</div><div id="familyEvents" class="list"></div><div id="feedStatus" class="status"></div><div class="subhead">SCHOOL CALENDAR</div><div id="schoolEvents" class="list"></div></section><section class="card section jr"><div class="kid-headline"><h2>Erek Jr.</h2></div><div id="jrBalance" class="balance"></div><div id="jrProgressText" class="date"></div><div class="progress"><div id="jrProgress" class="bar"></div></div><div id="jrCheer" class="kid-cheer" aria-live="polite"></div><div class="subhead">THIS WEEK REMINDERS</div><div id="jrReminders" class="list"></div><div class="subhead">TO STUDY AND PRACTICE</div><div id="jrStudy" class="list"></div><div class="subhead">HOMEWORK</div><div id="jrHomework" class="list"></div><div class="subhead">CHORES</div><div id="jrChores" class="list"></div><div class="subhead">EXTRACURRICULAR ACTIVITIES</div><div id="jrExtra" class="list"></div></section><section class="card section xavier"><div class="kid-headline"><h2>Xavier</h2><a href="xavier-class-calendar.html" style="font-size:12px;font-weight:700;color:inherit;text-decoration:underline;margin:0 6px">Class Calendar</a></div><div id="xProgressText" class="date"></div><div class="progress"><div id="xProgress" class="bar"></div></div><div id="xCheer" class="kid-cheer" aria-live="polite"></div><div class="subhead">THIS WEEK REMINDERS</div><div id="xReminders" class="list"></div><div class="subhead">TO STUDY AND PRACTICE</div><div id="xStudy" class="list"></div><div class="subhead">HOMEWORK</div><div id="xHomework" class="list"></div><div class="subhead">CHORES</div><div id="xChores" class="list"></div><div id="xExtra" class="list"></div></section></div></div><div id="modal" class="modal"><div class="editor"><h3>Parent Edit</h3><div class="editor-grid"><div class="field full"><label>Family — additional tasks, one per line</label><textarea id="familyInput"></textarea></div><div class="field"><label>Erek Jr. — additional tasks, one per line</label><textarea id="jrInput"></textarea></div><div class="field"><label>Xavier — additional tasks, one per line</label><textarea id="xInput"></textarea></div></div><div class="actions"><button id="clearEditor" class="secondary">Clear Added Tasks</button><button id="closeEditor" class="secondary">Cancel</button><button id="saveEditor" class="primary">Save</button></div></div></div><div id="jrCalendarModal" class="modal"><div class="calendar-panel"><div class="calendar-head"><div id="jrCalendarTitle" class="calendar-title"></div><button id="closeJrCalendar" class="cal-close">Close</button></div><div id="jrCalendarGrid" class="calendar-grid"></div><div id="holidayDetail" class="holiday-detail" aria-live="polite">Tap a holiday icon to see the occasion.</div></div></div><div id="chapelModal" class="modal"><div class="calendar-panel"><div class="calendar-head"><div class="calendar-title">Chapel Reading Practice • Oct 28</div><button id="closeChapel" class="cal-close">Close</button></div><div id="chapelCard" class="item" style="min-height:180px;align-items:flex-start"></div><div class="actions"><button id="chapelPrev" class="secondary">Previous</button><button id="chapelNext" class="primary">Next</button></div><div id="chapelFinish"></div></div></div><div id="scienceModal" class="modal"><div class="calendar-panel"><div class="calendar-head"><div class="calendar-title">Science Lesson 58 — Human Body</div><button id="closeScience" class="cal-close">Close</button></div><div id="scienceCard" class="item" style="min-height:180px;align-items:flex-start"></div><div class="actions"><button id="sciencePrev" class="secondary">Previous</button><button id="scienceReveal" class="secondary">Reveal Answer</button><button id="scienceNext" class="primary">Next</button></div><div id="scienceFinish"></div></div></div><script>window.addEventListener('error',function(e){var x=document.getElementById('dashboardError');if(x){x.style.display='block';x.textContent='Dashboard error: '+(e.message||'unknown')+' (line '+(e.lineno||'?')+')';}});window.addEventListener('unhandledrejection',function(e){var x=document.getElementById('dashboardError');if(x){x.style.display='block';x.textContent='Dashboard error: '+String(e.reason||'unknown');}});</script><div id="dashboardError" role="alert" style="display:none;position:relative;z-index:999;background:#fff0ec;color:#8c1820;border:2px solid #8c1820;border-radius:12px;padding:12px;margin:8px;font:600 15px Arial"></div><script>document.body.dataset.month=String(new Date().getMonth()+1);
 const FEED='https://script.google.com/macros/s/AKfycbyj5sSswCL-XPV_rL1Xf0pgByZA8tfOocTa_wwu1TA1UQSFqrIIM3O_PLU3Veg4W1hs/exec',EDIT_KEY='familyDashboardParentEditsV1',JR_BALANCE=69.25;const verses=[['2026-09-09','Psalm 30:10','Hear, O Lord, and be merciful to me!'],['2026-09-16','Zechariah 8:13','You shall be a blessing.'],['2026-09-23','Genesis 50:20','You meant evil against me, but God meant it for good.'],['2026-09-30','Psalm 50:15','Call upon Me in the day of trouble.'],['2026-10-07','Galatians 6:10','Bear one another’s burdens.'],['2026-10-14','Psalm 95:6','Oh come, let us worship and bow down.'],['2026-10-21','Joshua 1:9','Do not be afraid…for the Lord your God is with you.'],['2026-10-28','1 Samuel 3:10','Speak, for Your servant hears.'],['2026-11-04','Psalm 22:7','The Lord is my strength.'],['2026-11-11','Psalm 122:1','Let us go to the house of the Lord!'],['2026-11-18','1 Kings 18:39','The Lord, He is God.'],['2026-11-24','Exodus 20:4','You shall not make for yourself a carved image.'],['2026-12-02','Jeremiah 10:1','Hear the word that the Lord speaks to you.'],['2026-12-09','Jeremiah 29:11','For I know the plans I have for you...to give you a future and a hope.'],['2026-12-16','Luke 1:47','My spirit rejoices in God my Savior.'],["2027-01-06","Psalm 26:8","O Lord, I love Your house."],["2027-01-13","John 12:26","If anyone serves Me, he must follow Me."],["2027-01-20","Mark 9:23","All things are possible for one who believes."],["2027-01-27","Mark 10:14","Let the little children come to me."],["2027-02-03","Matthew 14:27","Take heart, it is I. Do not be afraid."],["2027-02-10","Philippians 4:19","God will supply every need."],["2027-02-17","Acts 9:34","Jesus Christ heals you."],["2027-02-24","Luke 18:13","God, be merciful to me, a sinner!"],["2027-03-03","John 14:19","Because I live, you also will live."],["2027-03-10","Mark 11:9","Hosanna! Blessed is He who comes in the name of the Lord!"],["2027-03-17","1 Timothy 1:15","Christ Jesus came into the world to save sinners."],["2027-03-31","John 4:42","This is indeed the Savior of the world."],["2027-04-07","Mark 16:6","He has risen; He is not here."],["2027-04-14","Matthew 28:19","Go therefore and make disciples of all nations."],["2027-04-21","Philippians 4:13","I can do all things through Him who strengthens me."],["2027-04-28","Romans 10:13","Everyone who calls on the name of the Lord will be saved."],["2027-05-05","Acts 16:31","Believe in the Lord Jesus, and you will be saved."],["2027-05-12","Colossians 3:13","As the Lord has forgiven you, so you also must forgive."]];const spelling=['use','cute','tube','tune','blade','shine','phone','mute','water','should'];const xavierCalendar=[
 ['2026-09-15','library','ILS Library',''],
@@ -200,23 +222,52 @@ new MutationObserver(updateNext).observe($('familyEvents'),{childList:true});upd
 let last='';
 function clock(){updateNext();let d=new Date(),h=d.getHours();hero.querySelector('strong').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Rubalcavas';
 hero.querySelector('span').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'   •   '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-if(last!==ymd(d)){last=ymd(d);landscape(d)}}
-
-function landscape(d){
+}
+const central=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'numeric',year:'numeric',day:'numeric'});
+const ticker=el('div','midnight',hero);
+function tick(){
+ const now=new Date(),[m,d,y]=central.format(now).split('/').map(Number);
+ const key=[y,m,d].join('-');
+ if(last!==key){last=key;decorate(new Date(y,m-1,d,12))}
+ if(!app.classList.contains('gala'))return;
+ const year=m===12?y+1:y;
+ const s=Math.max(0,Math.ceil((Date.UTC(year,0,1,6)-now.getTime())/1000));
+ const pad=n=>String(Math.floor(n)).padStart(2,'0');
+ ticker.textContent=s?(Math.floor(s/86400)?Math.floor(s/86400)+'d  ':'')+pad(s/3600%24)+':'+pad(s/60%60)+':'+pad(s%60):'Happy New Year!';
+ ticker.dataset.label=s?'MIDNIGHT  •  '+year:'WELCOME  •  '+year;
+}
+function decorate(d){
 let m=d.getMonth()+1,day=d.getDate(),ny=m===12&&day>=26||m===1&&day<=2;
 let holiday=ny?['','✨','Happy New Year '+(d.getFullYear()+(m===12?1:0))]:null;
 for(let k=0;!holiday&&k<=10;k++){let n=new Date(d);n.setDate(day+k);let a=n.getMonth()+1,b=n.getDate();holiday=holidayFor(n.getFullYear(),a,b);if(a===12&&b===24)holiday=[25,'🎄','Christmas'];if(a===6&&b===nthWeekday(n.getFullYear(),6,0,3))holiday=[b,'⭐','Father’s Day']}
 if(m===12&&day>=1&&day<=25)holiday=[25,'🎄','Christmas'];
 let season=m===12||m<3?0:m<6?1:m<9?2:3, hue=ny?'#9566cd':holiday?['','#657cbb','#de638f','#13966f','#dc88af','#ec89a1','#f69561','#d75578','','#da8742','#ed742d','#db784a','#208577'][m]:['#558de3','#539a99','#438dc1','#ca7952'][season];
-let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 225" preserveAspectRatio="none"><defs><radialGradient id="s" cx=".68" cy=".8" r=".68"><stop stop-color="#ffc287"/><stop offset=".38" stop-color="'+hue+'"/><stop offset="1" stop-color="#0a1734"/></radialGradient></defs><rect width="1500" height="225" fill="url(#s)"/>';
-for(let i=1;i<145;i++)svg+='<circle cx="'+(i*173%1500)+'" cy="'+(i*i*41%185)+'" r="'+(i%3*.5+.35)+'" fill="#fffc" />';
-if(ny||holiday&&m===7)for(let [x,y,r,col] of [[840,73,64,'#ffdb92'],[1020,92,46,'#fff3b7'],[720,120,30,'#ffa7e4']])for(let i=0;i<40;i++)svg+='<path transform="translate('+x+' '+y+') rotate('+i*9+')" d="M0 -9 Q2 -25 0 -'+r*(1-i%3*.14)+'" stroke="'+col+'" fill="none" stroke-width="2" stroke-dasharray="3 2 18 3"/>';
-for(let i=0;i<12;i++){let x=i*151-55,y=110+(i*31%70);svg+='<g transform="translate('+x+' '+y+')"><path d="M-200 128L0 0 220 128" fill="#304d91"/><path d="M0 0L220 128H-36L25 60Z" fill="#162e65"/><path d="M-95 61L0 0 87 51 34 34 47 51 0 12 -43 51 -32 32Z" fill="'+['#c3defb','#9be6d0','#96bddd','#f6be92'][season]+'"/></g>'}
-for(let i=0;i<175;i++){let y=198+Math.sin(i*.12)*9;svg+='<path transform="translate('+i*9+' '+y+') scale('+(0.25+i*37%53/100)+')" fill="#07162f" d="M0 -66L-14 -32H-8L-22 -8H-13L-29 15H29L13 -8H22L8 -32H14Z"/>'}
-svg+='<path d="M0 199Q200 170 450 202T920 200T1500 194V225H0" fill="#081530"/></svg>';
-hero.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
-hero.dataset.theme=holiday?holiday[1]+'  '+holiday[2]:'';
+app.classList.toggle('gala',ny);
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 225" preserveAspectRatio="none"><defs>
+<linearGradient id="g" x2=".9" y2=".45"><stop stop-color="#a55d15"/><stop offset=".29" stop-color="#ffe39a"/><stop offset=".5" stop-color="#fff7c1"/><stop offset=".72" stop-color="#b8751e"/><stop offset="1" stop-color="#fddd8a"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="${ny?'#a06a24':hue}" stop-opacity=".8"/><stop offset="1" stop-color="${ny?'#100e11':'#09152b'}" stop-opacity="0"/></radialGradient>
+</defs><rect width="1500" height="225" fill="${ny?'#100e11':'#09152b'}"/><ellipse cx="855" cy="110" rx="550" ry="330" fill="url(#halo)"/>`;
+let seed=127;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+for(let i=0;i<160;i++)svg+='<circle cx="'+(rand()*1500)+'" cy="'+(rand()*225)+'" r="'+(rand()**4*(ny?4:14)+.7)+'" fill="'+(ny?'#ffdc8e':'#ffffff')+'" opacity="'+(rand()*(ny?.55:.16))+'"/>';
+if(ny||holiday&&m===7){
+for(let [x,y,r] of [[693,49,102],[1068,116,118],[604,201,84]]){
+svg+='<g transform="translate('+x+' '+y+')" stroke="'+(ny?'#ffcf6d':'#fff')+'" stroke-linecap="round" fill="none">';
+for(let i=0;i<53;i++)svg+='<path transform="rotate('+i*360/53+')" opacity="'+(.25+rand()*.75)+'" d="M0 -6 L0 -'+r*(.5+rand()*.6)+'" stroke-width="'+(1+rand()*1.7)+'" stroke-dasharray="1 4 11 4 18 7 1 6 4 4 1 8"/>';
+svg+='</g>'}}
+if(ny){
+svg+='<g transform="translate(869 103) scale(.88)">';
+for(let flip of [1,-1]){
+svg+='<g transform="scale('+flip+' 1)"><path fill="#17131a" stroke="url(#g)" stroke-width="5" d="M-2 -14 Q32 -43 77 -35 Q118 -31 157 -66 Q149 -20 116 20 Q76 87 16 51 L-2 72"/>';
+for(let j=0;j<12;j++)svg+='<path stroke="url(#g)" stroke-width="1.6" fill="none" d="M10 1 Q'+(j*10)+' -'+(50-j*3)+' '+(152-j*4)+' '+(-58+j*6)+'"/>';
+svg+='<path fill="#040408" stroke="url(#g)" stroke-width="5" d="M20 17 Q45 -11 99 -4 Q67 44 20 17Z"/><path fill="none" stroke="url(#g)" stroke-width="3" d="M12 31 Q72 69 109 5 M23 41 Q58 78 97 27"/><path fill="none" stroke="#ffdd87" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="4" d="M15 22 Q71 58 109 -9 M11 -15 Q52 -40 83 -29 T146 -49"/></g>'}
+svg+='<path fill="url(#g)" d="M0 -52L14 -13 0 20 -14 -13Z"/><path fill="#ffe497" d="M0 33L9 55 0 73 -9 55Z"/></g>';
+}else{
+for(let j=0;j<12;j++)svg+='<path fill="none" stroke="'+hue+'" opacity=".45" stroke-width="2" d="M0 '+(172+j*5)+' Q430 285 740 '+(100+j*9)+' T1500 '+(170+j*6)+'"/>';
+let symbol=holiday?holiday[1]:['❄','🌷','☀','🍂'][season];
+svg+='<text x="872" y="149" text-anchor="middle" fill="#fff" font-size="106">'+symbol+'</text>'}
+hero.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg+'</svg>')+'")';
+hero.dataset.theme=ny?'NEW YEAR’S MASQUERADE':holiday?holiday[2]:'';
 }
-clock();setInterval(clock,15000);
+clock();tick();setInterval(clock,15000);setInterval(tick,1000);
 })();
 </script></body></html>
