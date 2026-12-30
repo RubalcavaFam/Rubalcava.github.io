@@ -67,9 +67,9 @@ body .app{display:grid;grid-template-columns:9vw 1fr;grid-template-rows:22vh min
 .app svg{width:2vw;height:2vw;flex:none}
 .rail{grid-row:1/4;grid-column:1;display:flex;flex-direction:column;background:#08142c;border-right:1px solid #324564;align-items:center;padding:1.4vh .5vw;gap:1vh;margin-bottom:-2vh}
 .rail button,.shortcut,.nextEvent{border:0;background:transparent;color:white;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.6vw;font-size:1.14vw;min-height:44px}
-.rail button{width:100%;border-radius:1vw;flex-direction:column;height:13vh;gap:.6vh}
+.rail button{width:100%;border-radius:1vw;flex-direction:column;height:11vh;gap:.6vh}
 .rail button:first-child,.rail button:hover{background:#17414e;color:var(--mint);box-shadow:inset 0 0 0 1px #3b837d}
-.rail button:nth-child(6){margin-top:auto}.rail button:nth-last-child(-n+2){height:8vh}
+.rail button:nth-child(7){margin-top:auto}.rail button:nth-last-child(-n+2){height:8vh}
 .sky{grid-row:1;grid-column:2;position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:2vh 2vw 0;margin:0 -1.4vw;background-size:100% 100%;text-shadow:0 2px 7px #030b25}
 .sky strong{display:block;font-size:min(3.45vw,7vh);letter-spacing:-.04em}
 .sky span{font-size:min(1.8vw,3.6vh);line-height:1.65;font-weight:bold}
@@ -98,7 +98,7 @@ body .app{display:grid;grid-template-columns:9vw 1fr;grid-template-rows:22vh min
 .nextEvent svg,.nextEvent b{color:var(--mint);flex:none}.nextEvent span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:1px solid #8ea4bc;padding-left:1.4vw}.nextEvent em{margin-left:auto;font-size:2.4vw}
 body .modal .editor{background:#132544;color:white;border:1px solid #52688d}.modal .editor :is(h2,h3,label,.balance,.status){color:white!important}.modal textarea,.modal input{background:#091934;color:white}.modal .editor .btn{min-height:44px}.hub article{font-size:20px}.hub .balance{font-size:24px}
 @media(max-aspect-ratio:6/5){
-body .app{display:flex;flex-direction:column;height:auto;overflow:visible;padding:0 12px 90px;gap:12px}.app .grid{grid-template-columns:1fr;height:auto;gap:14px}.app .grid>.section{padding:0 16px;border-radius:18px}.rail{position:fixed;bottom:0;left:0;right:0;z-index:20;flex-direction:row;margin:0;padding:4px;gap:0}.rail button{height:56px!important;font-size:10px;padding:0}.app svg{width:21px;height:21px}.sky{flex-direction:column;min-height:155px;margin:0 -12px;padding:12px}.sky strong{font-size:6vw}.sky span,.forecast #wxtemp,.forecast .wxicon{font-size:16px}.forecast #dressGuide{font-size:12px!important;width:54vw}.sky:after{font-size:14px;bottom:5px}.app .person h2{font-size:25px}.ring{width:52px;height:52px}.ring b,.nextEvent,.app .shortcut{font-size:15px}.nextEvent{padding:12px;margin:0;order:-1}.sky{order:-2}.tasks{max-height:55vh}}
+body .app{display:flex;flex-direction:column;height:auto;overflow:visible;padding:0 12px 90px;gap:12px}.app .grid{grid-template-columns:1fr;height:auto;gap:14px}.app .grid>.section{padding:0 16px;border-radius:18px}.rail{position:fixed;bottom:0;left:0;right:0;z-index:20;flex-direction:row;margin:0;padding:4px;gap:0}.rail button{height:56px!important;font-size:10px;padding:0;min-width:0}.rail button:nth-child(7){margin-top:0}.app svg{width:21px;height:21px}.sky{flex-direction:column;min-height:155px;margin:0 -12px;padding:12px}.sky strong{font-size:6vw}.sky span,.forecast #wxtemp,.forecast .wxicon{font-size:16px}.forecast #dressGuide{font-size:12px!important;width:54vw}.sky:after{font-size:14px;bottom:5px}.app .person h2{font-size:25px}.ring{width:52px;height:52px}.ring b,.nextEvent,.app .shortcut{font-size:15px}.nextEvent{padding:12px;margin:0;order:-1}.sky{order:-2}.tasks{max-height:55vh}}
 .calendar-panel,.scout-overlay{--ink:#142846;--muted:#456;--line:#cad6e4;color:#142846;color-scheme:light}.app .section.card{color:white}.app .tasks .item .txt{color:white}
 </style><style>
 .trailNav{position:sticky;top:0;z-index:30;background:#08152c;border-bottom:1px solid #344967}
@@ -192,7 +192,7 @@ async function familyFeed(){try{feedStatus.textContent='Updating…';const r=awa
 refreshPage.onclick=()=>location.replace(location.pathname+'?refresh='+Date.now());try{render()}catch(e){const x=document.getElementById('dashboardError');if(x){x.style.display='block';x.textContent='Dashboard render error: '+e.message;}throw e}familyFeed();weather();setInterval(render,60000);setInterval(familyFeed,15*60000);setInterval(weather,30*60000);</script><a hidden id="weeklySource"></a><script>
 (()=>{
 const $=id=>document.getElementById(id), app=document.querySelector('.app'), el=(tag,cls,parent,content='')=>{let e=document.createElement(tag);e.className=cls;e.innerHTML=content;parent.append(e);return e};
-const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 6H21V21H3ZM3 10H21M7 3V7M17 3V7','M2 19L9 6L16 19ZM11 10L15 4L23 19H16M6 12L9 14L12 12','M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V21M7 21H17','M3 21V19A6 5 0 0 1 15 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 11M17 14Q22 15 21 21','M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15','M20 10A8 8 0 1 0 20 16M20 4V10H14'];
+const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 6H21V21H3ZM3 10H21M7 3V7M17 3V7','M2 19L9 6L16 19ZM11 10L15 4L23 19H16M6 12L9 14L12 12','M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V21M7 21H17','M3 21V19A6 5 0 0 1 15 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 11M17 14Q22 15 21 21','M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15','M20 10A8 8 0 1 0 20 16M20 4V10H14','M12 2L14.7 8.9L22 12L14.7 15.1L12 22L9.3 15.1L2 12L9.3 8.9Z'];
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>';
 const nav=el('nav','rail',app),hero=el('header','sky',app,'<div><strong></strong><span></span></div>'),weatherBox=el('div','forecast',hero);
 weatherBox.append(document.querySelector('.wxicon'),$('wxtemp'),$('dressGuide'));
@@ -205,8 +205,8 @@ for(let id of ['familyEvents','feedStatus','schoolEvents']){let e=$(id);if(e.pre
 const month=el('button','btn',agenda,'Monthly calendar');month.onclick=()=>{close();$('openJrCalendar').click()};
 const calendar=()=>show('Family calendar',agenda);
 const rewards=$('jrBalance');stash.append(rewards);
-const actions=[()=>{close();document.querySelectorAll('.tasks').forEach(t=>t.scrollTop=0)},calendar,()=>location.assign('/CubScouts/'),()=>show('Rewards',rewards),()=>$('openEditor').click(),async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Full screen','Use the browser’s full-screen setting on this device.')}},()=>$('refreshPage').click()];
-for(let i of [0,1,2,3,4,6,5]){let title=['Today','Calendar','Cub Scouts','Rewards','Parents','Full screen','Refresh'][i];let b=el('button','',nav,icon(i)+(i<5?title:''));b.title=title;b.onclick=actions[i]}
+const actions=[()=>{close();document.querySelectorAll('.tasks').forEach(t=>t.scrollTop=0)},calendar,()=>location.assign('/CubScouts/'),()=>show('Rewards',rewards),()=>$('openEditor').click(),async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Full screen','Use the browser’s full-screen setting on this device.')}},()=>$('refreshPage').click(),()=>location.assign('event.html')];
+for(let i of [0,1,2,7,3,4,6,5]){let title=['Today','Calendar','Cub Scouts','Rewards','Parents','Full screen','Refresh','Event'][i];let b=el('button','',nav,icon(i)+(i<5||i===7?title:''));b.title=title;b.setAttribute('aria-label',title);b.onclick=actions[i]}
 const columns=[...document.querySelectorAll('.grid>.section')];
 columns.forEach((c,i)=>{
 let head=el('div','person',c);head.append(c.querySelector('h2'));const ring=el('div','ring',head,'<b></b>');
