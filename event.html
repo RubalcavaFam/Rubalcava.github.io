@@ -106,7 +106,7 @@ let selected=0,active=null,autoMode=false,autoCount=0,lastInteraction=Date.now()
 const buttons=[],castParts=[];
 const CAST_STORAGE='masquerade-private-cast-v1';
 const validNames=new Set(CAST.map(c=>c[0]));
-const PUBLIC_ASSIGNMENTS={"Lavina Marie":"Daniella","Ernesto Hansen":"Diego","Chanel Oliver":"Katlyn","Angelo Cruz":"Alden","Natasha Evans":"Shana","Charles Norris":"Grandpa","Theodore Holloway":"Erek","Florence Reynolds":"Maria","Winter Cordova":"Victoria","Homer Dean":"Kris","Marco Cross":"Biggie","Tiana Crenshaw":"Kali","Quentin Clemmons":"Rafa","Blake Haley":"Grandma","Quinn Valerio":"Carolina"};
+const PUBLIC_ASSIGNMENTS={"Lavina Marie":"Daniela","Ernesto Hansen":"Diego","Chanel Oliver":"Katlyn","Angelo Cruz":"Aldon","Natasha Evans":"Shana","Charles Norris":"Grandpa","Theodore Holloway":"Erek","Florence Reynolds":"Maria","Winter Cordova":"Victoria","Homer Dean":"Kris","Marco Cross":"Biggie","Tiana Crenshaw":"Kali","Quentin Clemmons":"Rafa","Blake Haley":"Grandma","Quinn Valerio":"Carolina"};
 const PUBLIC_PORTRAITS=window.MASQUERADE_PUBLIC_PORTRAITS||{};
 let localCast={assignments:{},portraits:{}};
 function normalizeCast(input,base={assignments:{},portraits:{}}){
@@ -133,7 +133,7 @@ function normalizeCast(input,base={assignments:{},portraits:{}}){
  return result;
 }
 try{const saved=localStorage.getItem(CAST_STORAGE);if(saved)localCast=normalizeCast(JSON.parse(saved))}catch(e){console.warn('Could not load local cast data',e)}
-function playerFor(i){const name=CAST[i][0];const local=localCast.assignments[name];return (name==='Natasha Evans'&&local==='Mia'?PUBLIC_ASSIGNMENTS[name]:local)||PUBLIC_ASSIGNMENTS[name]||''}
+function playerFor(i){const name=CAST[i][0];const local=localCast.assignments[name];const outdated={'Natasha Evans':'Mia','Lavina Marie':'Daniella','Angelo Cruz':'Alden'};return (local===outdated[name]?PUBLIC_ASSIGNMENTS[name]:local)||PUBLIC_ASSIGNMENTS[name]||''}
 function featuring(node,i){const name=playerFor(i);node.textContent=name?'Featuring: '+name:'';node.hidden=!name}
 function portrait(node,i){
  const img=localCast.portraits[CAST[i][0]]||PUBLIC_PORTRAITS[CAST[i][0]];
