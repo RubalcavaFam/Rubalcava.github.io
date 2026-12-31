@@ -58,18 +58,42 @@ header{padding-bottom:clamp(7px,.8vh,14px)}
 .card .portrait{max-width:min(11vh,130px)}
 }
 @media(max-width:899px),(max-aspect-ratio:1/1){.header-actions{justify-content:flex-start}.countdown{border-left:0;padding-left:0}footer{justify-content:center}.header-intro{width:100%}}
+
+.featuring{display:block;color:#ffe3a2;font-weight:600;font-size:clamp(11px,.85vw,17px);line-height:1.2;margin-top:.38rem;overflow-wrap:anywhere}
+.detail-text .featuring{font-size:clamp(18px,1.85vw,34px);margin:.4em 0 .65em}
+.card .label{min-width:0}
+#castSetup{min-height:30px;padding:.25rem .7rem;font:600 clamp(11px,.8vw,15px) Arial,sans-serif;border-color:#846b3d;color:#e5c990;background:transparent}
+#localCastDialog{background:#201b22;color:#f7e8c8;border:1px solid #b89755;padding:clamp(16px,2vw,28px);width:min(92vw,720px);max-height:88vh;overflow:auto;border-radius:6px;box-shadow:0 15px 70px #000a}
+#localCastDialog::backdrop{background:#09090bd9}
+#localCastDialog h2{margin:0 0 8px;font-weight:normal;color:#ffe4a2}
+#localCastDialog p,#localCastDialog label{font:16px/1.4 Arial,sans-serif;color:#e4d4b8}
+#localCastDialog textarea{display:block;width:100%;min-height:180px;background:#141216;color:#fff0d0;border:1px solid #9d8351;padding:10px;font:15px/1.45 Arial,sans-serif;resize:vertical}
+#localCastDialog .setup-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#localCastDialog #castStatus{min-height:1.5em;margin:.8rem 0 0;color:#e3cd9b}
+#localCastDialog .control{min-height:44px;font:600 15px Arial,sans-serif}
+@media(max-width:899px){.card .featuring{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header><div class="header-intro"><div class="kicker">New Year's Eve • December 31, 2026</div><h1>Murder at the Masquerade</h1><p class="sub" id="prompt">An evening of mystery: mingle, uncover secrets, follow the clues and make your final accusation.</p></div><div class="header-actions"><div class="countdown" aria-label="New Year countdown"><div class="countdown-label">Until midnight</div><div id="clock" role="timer">00:00:00</div><div id="clockUnits">Hours · Minutes · Seconds</div></div><a class="control" href="./">Family Dashboard</a><button class="control" id="full" type="button">Full screen</button></div></header>
 <main id="cards" class="grid" aria-label="Character gallery"></main>
-<section class="detail" id="detail" hidden aria-labelledby="detailName"><div class="detail-card"><div class="portrait" id="detailImage" role="img" aria-label=""></div><div class="detail-text"><div class="kicker">Meet the character</div><h2 id="detailName"></h2><div id="detailRole" class="role"></div><p id="detailBio"></p><button class="control" id="back" type="button">← Back to the cast</button></div></div></section>
-<footer><span>◆ &nbsp; Meet the cast — tap any portrait to discover their public profile.</span><span id="idleStatus">Auto spotlight when idle</span></footer>
+<section class="detail" id="detail" hidden aria-labelledby="detailName"><div class="detail-card"><div class="portrait" id="detailImage" role="img" aria-label=""></div><div class="detail-text"><div class="kicker">Meet the character</div><h2 id="detailName"></h2><div id="detailRole" class="role"></div><div id="detailFeaturing" class="featuring" hidden></div><p id="detailBio"></p><button class="control" id="back" type="button">← Back to the cast</button></div></div></section>
+<footer><span>◆ &nbsp; Meet the cast — tap any portrait to discover their public profile.</span><span id="idleStatus">Auto spotlight when idle</span><button id="castSetup" class="control" type="button">Cast setup</button></footer>
 </div>
 <section id="celebration" hidden aria-label="Happy New Year" role="dialog" aria-modal="true">
 <div class="celebrate-inner"><div class="kicker">The Rubalcava Family • Midnight Masquerade</div><h2>Happy New Year!</h2><div class="year">2027</div><p>Cheers to a wonderful year ahead.</p><div class="celebrate-actions"><button id="dismissCelebrate" class="control" type="button">Meet the cast</button><a class="control" href="./">Family Dashboard</a></div></div>
 </section>
+<dialog id="localCastDialog" aria-labelledby="castSetupTitle">
+  <h2 id="castSetupTitle">Cast setup</h2>
+  <p>Names and custom portraits are saved only in this browser on this device. They are not uploaded to the website.</p>
+  <label for="castFile">Import a private cast file (.json)</label>
+  <div class="setup-actions"><input id="castFile" type="file" accept=".json,application/json"></div>
+  <p><label for="castText">Or edit assignments here (one character | guest per line)</label></p>
+  <textarea id="castText" spellcheck="false" placeholder="Character name | Guest name"></textarea>
+  <div class="setup-actions"><button id="saveLocalCast" class="control" type="button">Save names</button><button id="closeCastSetup" class="control" type="button">Done</button></div>
+  <p id="castStatus" role="status" aria-live="polite"></p>
+</dialog>
 <script>
 const CAST=[["Lavina Marie", "The Voodoo Priestess", "Mysterious and sharp, with a flair for dramatic dark clothing and mystical jewelry."], ["Ernesto Hansen", "The Jazz Musician", "A reserved musician in a brown fedora, suspenders and vintage attire."], ["Chanel Oliver", "The Rich Girl", "A taste for luxury and extravagant accessories, especially if they sparkle."], ["Angelo Cruz", "The Football Player", "A famous athlete who looks as at home in a jersey as in a sharp suit."], ["Candi Fox", "The Burlesque Dancer", "A showstopper in sequins, bold colors and dramatic makeup."], ["Natasha Evans", "The Police Chief", "A no-nonsense chief with a soft spot for Captain Squish Face, her pet hedgehog."], ["Charles Norris", "The Governor", "A polished politician with a sharp suit and an eye for the room."], ["Theodore Holloway", "The Prince", "A crown, a sharp tuxedo and no interest in understatement."], ["Dr. Avery Reid", "The Surgeon", "Friendly, clever and a little eccentric. A lab coat and stethoscope complete the look."], ["Reese Parker", "The Groundskeeper", "A quiet figure more at home outdoors than in a ballroom."], ["Florence Reynolds", "The Opera Singer", "A bold voice, a dramatic wardrobe and a love of the spotlight."], ["Winter Cordova", "The Socialite", "Elegant, outgoing and always ready to trade a little gossip."], ["Homer Dean", "The Mortician", "Immaculately dressed with a dry, dark sense of humor."], ["Elbert Moss", "The Gator Hunter", "A kind, unpretentious outdoorsman in practical swamp gear."], ["Veronica Hart", "The Personal Stylist", "A creative dresser with a flair for the unexpected."], ["Marco Cross", "The Aspiring Comedian", "Dressed to impress and never far from a list of jokes."], ["Tiana Crenshaw", "The Fortune Teller", "A theatrical presence in flowing robes and gold jewelry."], ["Quentin Clemmons", "The Butler", "Impeccably turned out, quietly composed and always attentive."], ["Quinn Valerio", "The Playwright", "An opinionated creative with a colorful wardrobe and a notebook at the ready."], ["Blake Haley", "The Pastry Chef", "Considerate, inventive and usually dusted with flour."]];
 
@@ -78,12 +102,54 @@ const cards=$('cards'),detail=$('detail'),back=$('back'),full=$('full'),promptEl
 const intro="An evening of mystery: mingle, uncover secrets, follow the clues and make your final accusation.";
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let selected=0,active=null,autoMode=false,autoCount=0,lastInteraction=Date.now(),nextAuto=Date.now()+40000;
-const buttons=[];
-function portrait(node,i){node.style.setProperty('--x',String((i%5)*25)+'%');node.style.setProperty('--y',String(Math.floor(i/5)*(100/3))+'%')}
+const buttons=[],castParts=[];
+const CAST_STORAGE='masquerade-private-cast-v1';
+const validNames=new Set(CAST.map(c=>c[0]));
+let localCast={assignments:{},portraits:{}};
+function normalizeCast(input,base={assignments:{},portraits:{}}){
+ if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('Invalid cast file.');
+ const result={assignments:{...base.assignments},portraits:{...base.portraits}};
+ if(input.assignments!==undefined){
+   if(!input.assignments||typeof input.assignments!=='object'||Array.isArray(input.assignments))throw new Error('Invalid assignments.');
+   for(const [name,player] of Object.entries(input.assignments)){
+     if(!validNames.has(name))throw new Error('Unknown character: '+name);
+     if(typeof player!=='string'||player.length>70)throw new Error('Invalid guest name for '+name);
+     if(player.trim())result.assignments[name]=player.trim();else delete result.assignments[name];
+   }
+ }
+ if(input.portraits!==undefined){
+   if(!input.portraits||typeof input.portraits!=='object'||Array.isArray(input.portraits))throw new Error('Invalid portraits.');
+   for(const [name,img] of Object.entries(input.portraits)){
+     if(!validNames.has(name))throw new Error('Unknown portrait: '+name);
+     if(img===null){delete result.portraits[name];continue}
+     if(typeof img!=='string'||img.length>600000||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img))throw new Error('Invalid portrait for '+name);
+     result.portraits[name]=img;
+   }
+ }
+ if(JSON.stringify(result).length>4000000)throw new Error('Cast data is too large for local storage. Use smaller portraits.');
+ return result;
+}
+try{const saved=localStorage.getItem(CAST_STORAGE);if(saved)localCast=normalizeCast(JSON.parse(saved))}catch(e){console.warn('Could not load local cast data',e)}
+function playerFor(i){return localCast.assignments[CAST[i][0]]||''}
+function featuring(node,i){const name=playerFor(i);node.textContent=name?'Featuring: '+name:'';node.hidden=!name}
+function portrait(node,i){
+ const img=localCast.portraits[CAST[i][0]];
+ if(img){node.style.backgroundImage='url("'+img+'")';node.style.backgroundSize='cover';node.style.backgroundPosition='center'}
+ else{node.style.backgroundImage='';node.style.backgroundSize='';node.style.backgroundPosition='';node.style.setProperty('--x',String((i%5)*25)+'%');node.style.setProperty('--y',String(Math.floor(i/5)*(100/3))+'%')}
+}
+function refreshCast(){
+ castParts.forEach(({button,photo,featured},i)=>{portrait(photo,i);featuring(featured,i);button.setAttribute('aria-label',CAST[i][0]+', '+CAST[i][1]+(playerFor(i)?', featuring '+playerFor(i):''))});
+ if(!detail.hidden){portrait($('detailImage'),selected);featuring($('detailFeaturing'),selected)}
+}
+function persistCast(next){
+ localStorage.setItem(CAST_STORAGE,JSON.stringify(next));
+ localCast=next;refreshCast();
+}
+
 function showCharacter(i,automatic=false){
   selected=i;active=buttons[i];const c=CAST[i];
   portrait($('detailImage'),i);$('detailImage').setAttribute('aria-label',c[0]+' illustrated portrait');
-  $('detailName').textContent=c[0];$('detailRole').textContent=c[1];$('detailBio').textContent=c[2];
+  $('detailName').textContent=c[0];$('detailRole').textContent=c[1];$('detailBio').textContent=c[2];featuring($('detailFeaturing'),i);
   cards.hidden=true;detail.hidden=false;autoMode=automatic;
   promptEl.textContent=automatic?'Character spotlight':'Character profile';
   idleStatus.textContent=automatic?'Automatically rotating · Tap Back to browse':'Tap Back to browse the cast';
@@ -94,12 +160,42 @@ CAST.forEach((c,i)=>{
  const p=document.createElement('span');p.className='portrait';p.setAttribute('aria-hidden','true');portrait(p,i);
  const l=document.createElement('span');l.className='label';
  const n=document.createElement('span');n.className='name';n.textContent=c[0];
- const r=document.createElement('span');r.className='role';r.textContent=c[1];l.append(n,r);b.append(p,l);cards.append(b);buttons.push(b);
+ const r=document.createElement('span');r.className='role';r.textContent=c[1];const f=document.createElement('span');f.className='featuring';featuring(f,i);l.append(n,r,f);b.append(p,l);cards.append(b);buttons.push(b);castParts.push({button:b,photo:p,featured:f});
  b.addEventListener('click',()=>showCharacter(i,false));
+});
+refreshCast();
+const localDialog=$('localCastDialog'),castText=$('castText'),castStatus=$('castStatus'),castFile=$('castFile');
+function fillCastText(){castText.value=CAST.filter(c=>localCast.assignments[c[0]]).map(c=>c[0]+' | '+localCast.assignments[c[0]]).join('\n')}
+function status(msg){castStatus.textContent=msg}
+$('castSetup').addEventListener('click',()=>{fillCastText();status('');if(!localDialog.open)localDialog.showModal()});
+$('closeCastSetup').addEventListener('click',()=>{localDialog.close();nextAuto=Date.now()+60000;autoMode=false});
+localDialog.addEventListener('close',()=>{nextAuto=Date.now()+60000;autoMode=false});
+$('saveLocalCast').addEventListener('click',()=>{
+ try{
+  const assignments={};
+  for(const line of castText.value.split(/\r?\n/)){
+   if(!line.trim())continue;const sep=line.indexOf('|');
+   if(sep<0)throw new Error('Separate character and guest with |.');
+   const role=line.slice(0,sep).trim(),guest=line.slice(sep+1).trim();
+   if(Object.hasOwn(assignments,role))throw new Error('Duplicate character: '+role);
+   assignments[role]=guest;
+  }
+  const next=normalizeCast({assignments},{assignments:{},portraits:localCast.portraits});
+  persistCast(next);fillCastText();status('Saved '+Object.keys(next.assignments).length+' names on this device.');
+ }catch(e){status('Not saved: '+e.message)}
+});
+castFile.addEventListener('change',async()=>{
+ const file=castFile.files?.[0];if(!file)return;
+ try{
+  if(file.size>5000000)throw new Error('File too large.');
+  const next=normalizeCast(JSON.parse(await file.text()),localCast);
+  persistCast(next);fillCastText();status('Saved locally: '+Object.keys(next.assignments).length+' names, '+Object.keys(next.portraits).length+' custom portraits.');
+ }catch(e){status('Import failed: '+e.message)}
+ finally{castFile.value=''}
 });
 function goBack(manual=true){detail.hidden=true;cards.hidden=false;promptEl.textContent=intro;autoMode=false;idleStatus.textContent=reduceMotion?'Tap a portrait to explore':'Auto spotlight when idle';if(manual){autoCount=0;lastInteraction=Date.now();nextAuto=lastInteraction+60000;if(active)active.focus()}}
 back.addEventListener('click',()=>goBack());
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!detail.hidden)goBack()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!localDialog.open&&!detail.hidden)goBack()});
 function userActivity(){lastInteraction=Date.now();if(!autoMode){nextAuto=lastInteraction+60000}}
 document.addEventListener('pointerdown',userActivity,{passive:true});document.addEventListener('keydown',userActivity);
 if(!document.fullscreenEnabled){full.hidden=true}
@@ -115,7 +211,7 @@ function tick(){
  $('clockUnits').textContent=secs===0?'Happy New Year':(days?'Days · ':'')+'Hours · Minutes · Seconds';
  if(now>=midnight&&now<midnight+10*60*1000&&!dismissed)celebration.hidden=false;
  else if(!celebration.hidden)celebration.hidden=true;
- if(!celebration.hidden||reduceMotion||now<nextAuto)return;
+ if(localDialog.open||!celebration.hidden||reduceMotion||now<nextAuto)return;
  if(!autoMode&&!detail.hidden){goBack(false);nextAuto=now+20000;return;}
  if(autoMode&&autoCount>=3){selected=(selected+1)%CAST.length;goBack(false);autoCount=0;nextAuto=now+20000;return;}
  if(!autoMode){showCharacter(selected,true);autoCount=1}
