@@ -86,8 +86,7 @@ header{padding-bottom:clamp(7px,.8vh,14px)}
 </section>
 <dialog id="localCastDialog" aria-labelledby="castSetupTitle">
   <h2 id="castSetupTitle">Cast setup</h2>
-  <p>Names and custom portraits are saved only in this browser on this device. They are not uploaded to the website.</p>
-  <div class="setup-actions"><a class="control" href="https://chatgpt.com/library?file_id=libfile_ad716495771c8191a39c83be19c9d7e3&amp;account_id=personal" target="_blank" rel="noopener noreferrer">Download private cast file</a></div><p>Open your saved ChatGPT file, sign in if prompted, and download it. Return here to import it.</p>
+  <p>Confirmed guest first names appear publicly. Optional local edits and personalized portraits stay in this browser on this device and are not uploaded.</p>
   <label for="castFile">Import a private cast file (.json)</label>
   <div class="setup-actions"><input id="castFile" type="file" accept=".json,application/json"></div>
   <p><label for="castText">Or edit assignments here (one character | guest per line)</label></p>
@@ -106,6 +105,7 @@ let selected=0,active=null,autoMode=false,autoCount=0,lastInteraction=Date.now()
 const buttons=[],castParts=[];
 const CAST_STORAGE='masquerade-private-cast-v1';
 const validNames=new Set(CAST.map(c=>c[0]));
+const PUBLIC_ASSIGNMENTS={"Lavina Marie":"Daniella","Ernesto Hansen":"Diego","Chanel Oliver":"Katlyn","Angelo Cruz":"Alden","Natasha Evans":"Mia","Charles Norris":"Grandpa","Theodore Holloway":"Erek","Florence Reynolds":"Maria","Winter Cordova":"Victoria","Homer Dean":"Kris","Marco Cross":"Biggie","Tiana Crenshaw":"Kali","Quentin Clemmons":"Rafa","Blake Haley":"Grandma","Quinn Valerio":"Carolina"};
 let localCast={assignments:{},portraits:{}};
 function normalizeCast(input,base={assignments:{},portraits:{}}){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('Invalid cast file.');
@@ -131,7 +131,7 @@ function normalizeCast(input,base={assignments:{},portraits:{}}){
  return result;
 }
 try{const saved=localStorage.getItem(CAST_STORAGE);if(saved)localCast=normalizeCast(JSON.parse(saved))}catch(e){console.warn('Could not load local cast data',e)}
-function playerFor(i){return localCast.assignments[CAST[i][0]]||''}
+function playerFor(i){const name=CAST[i][0];return localCast.assignments[name]||PUBLIC_ASSIGNMENTS[name]||''}
 function featuring(node,i){const name=playerFor(i);node.textContent=name?'Featuring: '+name:'';node.hidden=!name}
 function portrait(node,i){
  const img=localCast.portraits[CAST[i][0]];
@@ -166,7 +166,7 @@ CAST.forEach((c,i)=>{
 });
 refreshCast();
 const localDialog=$('localCastDialog'),castText=$('castText'),castStatus=$('castStatus'),castFile=$('castFile');
-function fillCastText(){castText.value=CAST.filter(c=>localCast.assignments[c[0]]).map(c=>c[0]+' | '+localCast.assignments[c[0]]).join('\n')}
+function fillCastText(){castText.value=CAST.map((c,i)=>[c[0],playerFor(i)]).filter(c=>c[1]).map(c=>c[0]+' | '+c[1]).join('\n')}
 function status(msg){castStatus.textContent=msg}
 $('castSetup').addEventListener('click',()=>{fillCastText();status('');if(!localDialog.open)localDialog.showModal()});
 $('closeCastSetup').addEventListener('click',()=>{localDialog.close();nextAuto=Date.now()+60000;autoMode=false});
