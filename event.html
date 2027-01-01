@@ -107,7 +107,7 @@ let selected=0,active=null,autoMode=false,autoCount=0,lastInteraction=Date.now()
 const buttons=[],castParts=[];
 const CAST_STORAGE='masquerade-private-cast-v1';
 const validNames=new Set(CAST.map(c=>c[0]));
-const PUBLIC_ASSIGNMENTS={"Lavina Marie":"Daniela","Ernesto Hansen":"Diego","Chanel Oliver":"Katlyn","Angelo Cruz":"Aldon","Natasha Evans":"Shana","Charles Norris":"Grandpa","Theodore Holloway":"Erek","Florence Reynolds":"Maria","Winter Cordova":"Victoria","Homer Dean":"Kris","Marco Cross":"Biggie","Tiana Crenshaw":"Kali","Quentin Clemmons":"Rafa","Blake Haley":"Grandma","Quinn Valerio":"Carolina","Elbert Moss":"Lucci"};
+const PUBLIC_ASSIGNMENTS={"Lavina Marie":"Daniela","Ernesto Hansen":"Diego","Chanel Oliver":"Katlyn","Angelo Cruz":"Aldon","Natasha Evans":"Shana","Charles Norris":"Grandpa","Theodore Holloway":"Erek","Florence Reynolds":"Maria","Winter Cordova":"Victoria","Homer Dean":"Kris","Marco Cross":"Biggie","Tiana Crenshaw":"Kali","Quentin Clemmons":"Rafa","Blake Haley":"Grandma","Quinn Valerio":"Carolina","Elbert Moss":"Lucci","Dr. Avery Reid":"Erek Jr."};
 const PUBLIC_PORTRAITS=window.MASQUERADE_PUBLIC_PORTRAITS||{};
 let localCast={assignments:{},portraits:{}};
 function normalizeCast(input,base={assignments:{},portraits:{}}){
