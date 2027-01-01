@@ -94,8 +94,8 @@ header{padding-bottom:clamp(7px,.8vh,14px)}
   <div class="setup-actions"><button id="saveLocalCast" class="control" type="button">Save names</button><button id="closeCastSetup" class="control" type="button">Done</button></div>
   <p id="castStatus" role="status" aria-live="polite"></p>
 </dialog>
-<script src="./event-portraits.js"></script>
-<script src="./event-portraits-extra.js"></script>
+<script src="./event-portraits.js?v=b54f0f01"></script>
+<script src="./event-portraits-extra.js?v=4976c5dd"></script>
 <script>
 const CAST=[["Lavina Marie", "The Voodoo Priestess", "Mysterious and sharp, with a flair for dramatic dark clothing and mystical jewelry."], ["Ernesto Hansen", "The Jazz Musician", "A reserved musician in a brown fedora, suspenders and vintage attire."], ["Chanel Oliver", "The Rich Girl", "A taste for luxury and extravagant accessories, especially if they sparkle."], ["Angelo Cruz", "The Football Player", "A famous athlete who looks as at home in a jersey as in a sharp suit."], ["Candi Fox", "The Burlesque Dancer", "A showstopper in sequins, bold colors and dramatic makeup."], ["Natasha Evans", "The Police Chief", "A no-nonsense chief with a soft spot for Captain Squish Face, her pet hedgehog."], ["Charles Norris", "The Governor", "A polished politician with a sharp suit and an eye for the room."], ["Theodore Holloway", "The Prince", "A crown, a sharp tuxedo and no interest in understatement."], ["Dr. Avery Reid", "The Surgeon", "Friendly, clever and a little eccentric. A lab coat and stethoscope complete the look."], ["Reese Parker", "The Groundskeeper", "A quiet figure more at home outdoors than in a ballroom."], ["Florence Reynolds", "The Opera Singer", "A bold voice, a dramatic wardrobe and a love of the spotlight."], ["Winter Cordova", "The Socialite", "Elegant, outgoing and always ready to trade a little gossip."], ["Homer Dean", "The Mortician", "Immaculately dressed with a dry, dark sense of humor."], ["Elbert Moss", "The Gator Hunter", "A kind, unpretentious outdoorsman in practical swamp gear."], ["Veronica Hart", "The Personal Stylist", "A creative dresser with a flair for the unexpected."], ["Marco Cross", "The Aspiring Comedian", "Dressed to impress and never far from a list of jokes."], ["Tiana Crenshaw", "The Fortune Teller", "A theatrical presence in flowing robes and gold jewelry."], ["Quentin Clemmons", "The Butler", "Impeccably turned out, quietly composed and always attentive."], ["Quinn Valerio", "The Playwright", "An opinionated creative with a colorful wardrobe and a notebook at the ready."], ["Blake Haley", "The Pastry Chef", "Considerate, inventive and usually dusted with flour."]];
 
@@ -137,7 +137,8 @@ try{const saved=localStorage.getItem(CAST_STORAGE);if(saved)localCast=normalizeC
 function playerFor(i){const name=CAST[i][0];const local=localCast.assignments[name];const outdated={'Natasha Evans':'Mia','Lavina Marie':'Daniella','Angelo Cruz':'Alden'};return (local===outdated[name]?PUBLIC_ASSIGNMENTS[name]:local)||PUBLIC_ASSIGNMENTS[name]||''}
 function featuring(node,i){const name=playerFor(i);node.textContent=name?'Featuring: '+name:'';node.hidden=!name}
 function portrait(node,i){
- const img=localCast.portraits[CAST[i][0]]||PUBLIC_PORTRAITS[CAST[i][0]];
+ const name=CAST[i][0];
+ const img=name==="Winter Cordova" ? (PUBLIC_PORTRAITS[name]||localCast.portraits[name]) : (localCast.portraits[name]||PUBLIC_PORTRAITS[name]);
  if(img){node.style.backgroundImage='url("'+img+'")';node.style.backgroundSize='cover';node.style.backgroundPosition='center'}
  else{node.style.backgroundImage='';node.style.backgroundSize='';node.style.backgroundPosition='';node.style.setProperty('--x',String((i%5)*25)+'%');node.style.setProperty('--y',String(Math.floor(i/5)*(100/3))+'%')}
 }
